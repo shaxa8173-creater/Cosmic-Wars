@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>GALAXY WARS 2.0</title>
+    <link rel="stylesheet" href="vb.css">
+</head>
+<body>
+    <main class="game-container">
+        <header class="top-bar">
+            <div class="logo">GALAXY <span>WARS</span> <small>2.0</small></div>
+            <div class="hud">
+                <div>SCORE <b id="score">0</b></div>
+                <div>LEVEL <b id="level">1</b></div>
+                <div>LIVES <b id="lives">3</b></div>
+                <div>BOMBS <b id="bombs">2</b></div>
+                <div>COINS <b id="coins">0</b></div>
+                <div>CRYSTALS <b id="crystals">0</b></div>
+                <div>HIGH <b id="high">0</b></div>
+            </div>
+        </header>
+
+        <div class="game-area">
+            <canvas id="game" width="1280" height="720"></canvas>
+
+            <!-- Pause / game over -->
+            <div id="overlay" class="overlay hidden">
+                <h1 id="overlay-title">PAUSED</h1>
+                <p id="overlay-text"></p>
+                <button id="start-btn">RESUME</button>
+                <button id="restart-btn" class="hidden">RESTART</button>
+                <button id="ps-btn" class="hidden">SETTINGS</button>
+                <button id="menu-btn">MAIN MENU</button>
+            </div>
+
+            <!-- Main menu -->
+            <div id="menu" class="menu">
+                <button id="profile-btn" class="chip left" aria-label="Open profile">
+                    <span id="menu-avatar" class="avatar">P</span><span id="menu-name">PILOT</span>
+                </button>
+                <button id="settings-btn" class="chip right" aria-label="Open settings">⚙ SETTINGS</button>
+                <div class="menu-center">
+                    <h1>GALAXY WARS <small>2.0</small></h1>
+                    <p id="menu-sub">DEFEND THE GALAXY</p>
+                    <button id="play-btn" class="play">PLAY</button>
+                    <button id="shop-btn" class="shop">◆ SHOP</button>
+                    <div id="levels" class="levels" role="group" aria-label="Select level"></div>
+                    <p class="hint">WASD move · SPACE or hold left mouse to fire · X bomb · ESC pause</p>
+                </div>
+            </div>
+
+            <!-- Profile -->
+            <section id="profile" class="panel hidden" role="dialog" aria-modal="true" aria-label="Profile">
+                <div class="panel-card">
+                    <header><h2>PROFILE</h2><button id="profile-close" class="x" aria-label="Close">✕</button></header>
+                    <div class="prof-top">
+                        <div id="prof-avatar" class="avatar big">P</div>
+                        <div class="prof-edit">
+                            <label>USERNAME
+                                <input id="name-input" type="text" maxlength="16" autocomplete="off" spellcheck="false">
+                            </label>
+                            <div class="row">
+                                <button id="photo-btn" type="button">UPLOAD PHOTO</button>
+                                <button id="photo-remove" type="button">REMOVE</button>
+                            </div>
+                            <input id="photo-input" type="file" accept="image/*" hidden>
+                        </div>
+                    </div>
+                    <div id="stats" class="stats"></div>
+                    <h3>TOP 5 SCORES</h3>
+                    <ol id="scores" class="scores"></ol>
+                </div>
+            </section>
+
+            <!-- Shop -->
+            <section id="shop" class="panel hidden" role="dialog" aria-modal="true" aria-label="Shop">
+                <div class="panel-card">
+                    <header><h2>SHOP</h2><button id="shop-close" class="x" aria-label="Close">✕</button></header>
+                    <div class="bal">
+                        <span class="gold">● <b id="shop-coins">0</b> coins</span>
+                        <span class="cyan">◆ <b id="shop-crystals">0</b> crystals</span>
+                    </div>
+                    <p id="shop-msg" class="msg" aria-live="polite"></p>
+                    <div class="tabs" role="tablist">
+                        <button id="tab-ships" class="tab on" type="button">SHIPS</button>
+                        <button id="tab-upgrades" class="tab" type="button">UPGRADES</button>
+                        <button id="tab-boosts" class="tab" type="button">BOOSTS</button>
+                    </div>
+                    <div id="shop-list"></div>
+                </div>
+            </section>
+
+            <!-- Settings -->
+            <section id="settings" class="panel hidden" role="dialog" aria-modal="true" aria-label="Settings">
+                <div class="panel-card">
+                    <header><h2>SETTINGS</h2><button id="settings-close" class="x" aria-label="Close">✕</button></header>
+                    <div class="set-grid">
+                        <label>Graphics quality
+                            <select id="set-quality">
+                                <option value="high">High (glow effects)</option>
+                                <option value="medium">Medium</option>
+                                <option value="low">Low (best for slow phones)</option>
+                            </select>
+                        </label>
+                        <label>Difficulty
+                            <select id="set-diff">
+                                <option value="0">Normal</option>
+                                <option value="1">Hard (+25% enemy strength, more score)</option>
+                                <option value="2">Extreme (+50% enemy strength, more score)</option>
+                            </select>
+                        </label>
+                        <label>Touch controls
+                            <select id="set-touch">
+                                <option value="auto">Auto</option>
+                                <option value="on">Always on</option>
+                                <option value="off">Off</option>
+                            </select>
+                        </label>
+                        <label>Mouse follow speed
+                            <input id="set-follow" type="range" min="8" max="35">
+                        </label>
+                        <label class="chk"><input id="set-shake" type="checkbox"> Screen shake</label>
+                        <label class="chk"><input id="set-fps" type="checkbox"> Show FPS counter</label>
+                        <label class="chk"><input id="set-pause" type="checkbox"> Pause when the window loses focus</label>
+                    </div>
+                    <div class="row">
+                        <button id="set-fs" type="button">ENTER FULLSCREEN</button>
+                        <button id="reset-btn" type="button" class="danger">RESET PROGRESS</button>
+                    </div>
+                    <p class="hint">Sound and music settings arrive with the audio update.</p>
+                </div>
+            </section>
+        </div>
+
+        <footer class="bottom-bar">
+            <span>WASD / ARROWS: MOVE</span>
+            <span>SPACE / MOUSE: SHOOT</span>
+            <span>X: BOMB</span>
+            <button id="pause-btn">PAUSE</button>
+        </footer>
+
+        <div class="mobile-controls">
+            <button id="left-btn">◀</button>
+            <button id="bomb-btn">BOMB</button>
+            <button id="fire-btn">FIRE</button>
+            <button id="right-btn">▶</button>
+        </div>
+    </main>
+
+    <script src="gh.js"></script>
+</body>
+</html>
